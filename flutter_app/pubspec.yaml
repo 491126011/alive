@@ -1,0 +1,50 @@
+name: still_here
+description: "活着么(Still Here) - 守护您的安全"
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.2.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  
+  # UI 图标
+  cupertino_icons: ^1.0.6
+  
+  # HTTP 请求
+  http: ^1.1.0
+  
+  # 状态管理
+  provider: ^6.1.1
+  
+  # 本地存储
+  shared_preferences: ^2.2.2
+  
+  # 设备信息
+  device_info_plus: ^9.1.1
+  
+  # 权限管理
+  permission_handler: ^11.1.0
+  encrypt: ^5.0.3
+  
+  # 健康数据（步数）- iOS/Android
+  # 注意：鸿蒙需要使用华为健康SDK替代
+  # pedometer: ^4.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.1
+
+flutter:
+  uses-material-design: true
+  
+  # 字体配置（可选，使用自定义字体提升质感）
+  # fonts:
+  #   - family: Outfit
+  #     fonts:
+  #       - asset: assets/fonts/Outfit-Regular.ttf
+  #       - asset: assets/fonts/Outfit-Bold.ttf
+  #         weight: 700

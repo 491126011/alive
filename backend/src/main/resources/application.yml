@@ -1,0 +1,102 @@
+# ============================================================================
+# "活着么" (Still Here) - 应用配置
+# ============================================================================
+
+server:
+  port: 8080
+  servlet:
+    context-path: /
+
+spring:
+  application:
+    name: still-here
+  
+  # ========== 数据源配置 ==========
+  datasource:
+    url: jdbc:postgresql://192.168.8.208:5432/alive
+    username: kwm5
+    password: "KWemis#2021"
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      # 连接池配置 - 针对高并发场景优化
+      maximum-pool-size: 50          # 最大连接数
+      minimum-idle: 10               # 最小空闲连接
+      idle-timeout: 300000           # 空闲连接超时（5分钟）
+      max-lifetime: 1800000          # 连接最大生命周期（30分钟）
+      connection-timeout: 30000      # 获取连接超时（30秒）
+  
+  # ========== 邮件配置 ==========
+  mail:
+    # host: smtp.example.com
+    host: smtp.qq.com
+    port: 587
+    username: 491126011@qq.com
+    password: wehziutygbigcadd
+    from: 活着么 <491126011@qq.com>
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+
+# ========== MyBatis Plus 配置 ==========
+mybatis-plus:
+  mapper-locations: classpath:/mapper/**/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.slf4j.Slf4jImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+# ========== 应用自定义配置 ==========
+stillhere:
+  # 默认打卡倒计时（小时）
+  default-countdown-hours: 24
+  
+  # 定时任务配置
+  job:
+    batch-size: 500     # 每批处理用户数
+    max-retries: 3      # 通知最大重试次数
+
+# ========== 通知服务配置 ==========
+notification:
+  # 短信服务
+  sms:
+    provider: aliyun    # aliyun / twilio / tencent
+    access-key: ${SMS_ACCESS_KEY:}
+    secret-key: ${SMS_SECRET_KEY:}
+    sign-name: 活着么
+    template-code: SMS_EMERGENCY_ALERT
+  
+  # 语音电话服务
+  voice:
+    provider: aliyun
+    access-key: ${VOICE_ACCESS_KEY:}
+    secret-key: ${VOICE_SECRET_KEY:}
+    called-show-number: 4001234567
+    tts-code: TTS_EMERGENCY
+    play-times: 2
+  
+  # APP推送服务
+  push:
+    provider: jpush    # fcm / jpush / hms
+    jpush:
+      app-key: ${JPUSH_APP_KEY:}
+      master-secret: ${JPUSH_MASTER_SECRET:}
+    fcm:
+      server-key: ${FCM_SERVER_KEY:}
+    hms:
+      app-id: ${HMS_APP_ID:}
+      app-secret: ${HMS_APP_SECRET:}
+
+# ========== 日志配置 ==========
+logging:
+  level:
+    root: INFO
+    com.stillhere: DEBUG
+    com.stillhere.job: INFO
+    org.springframework.security: DEBUG
+  # pattern:
+  #   console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
